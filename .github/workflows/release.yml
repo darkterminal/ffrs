@@ -53,6 +53,6 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Compress-Archive -Path "target/${{ matrix.target }}/release/ffrs.exe" `
             -DestinationPath "dist/ffrs-${{ matrix.target }}-${env:GITHUB_REF_NAME}.zip"
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/*
